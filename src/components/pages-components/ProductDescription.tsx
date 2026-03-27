@@ -10,6 +10,14 @@ import { getImageUrl } from '@/lib/imageUtils';
 
 type TabType = 'details' | 'specs' | 'reviews';
 
+const hasMeaningfulText = (value?: string) => {
+    if (!value) return false;
+    return value
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/&nbsp;/gi, ' ')
+        .trim().length > 0;
+};
+
 const ProductDescription = ({ product }: { product: Product }) => {
     // Check if product details content is available
     const hasProductDetails = Boolean(product?.main_features || product?.important_note);
@@ -77,26 +85,25 @@ const ProductDescription = ({ product }: { product: Product }) => {
     };
 
     // Memoize description blocks to prevent unnecessary re-renders
-    const memoizedDescriptionBlocks = useMemo(() => {
-        if (!product?.description_blocks || product.description_blocks.length === 0) {
-            return null;
-        }
+    const validDescriptionBlocks = useMemo(() => {
+        if (!product?.description_blocks?.length) return [];
+        return product.description_blocks.filter((block) => hasMeaningfulText(block?.description));
+    }, [product?.description_blocks]);
 
-        return product.description_blocks.map((block, index) => (
+    const memoizedDescriptionBlocks = useMemo(() => {
+        if (!validDescriptionBlocks.length) return null;
+
+        return validDescriptionBlocks.map((block, index) => (
             <div
                 key={block._id || `block-${index}`}
-                className={`pb-6 ${index < product.description_blocks.length - 1 ? 'border-b border-gray-200' : ''}`}>
+                className={`pb-6 ${index < validDescriptionBlocks.length - 1 ? 'border-b border-gray-200' : ''}`}>
                 {/* Title heading removed as there is no title in the current data structure */}
                 <div className="mt-2 md:flex md:flex-col md:items-center">
                     <div className="w-full text-center">
                         <div className="prose max-w-none text-gray-600 leading-relaxed">
-                            {block?.description ? (
-                                <div className="leading-snug">
-                                    <ConvertHtml content={block.description} />
-                                </div>
-                            ) : (
-                                <p className="text-base md:text-lg">No description available</p>
-                            )}
+                            <div className="leading-snug">
+                                <ConvertHtml content={block.description} />
+                            </div>
                         </div>
                     </div>
 
@@ -127,12 +134,12 @@ const ProductDescription = ({ product }: { product: Product }) => {
                 </div>
             </div>
         ));
-    }, [product?.description_blocks, product?.title]);
+    }, [product?.title, validDescriptionBlocks]);
 
     return (
         <div className="mb-16">
             {/* Description Blocks Section */}
-            {product?.description_blocks && product.description_blocks.length > 0 && (
+            {validDescriptionBlocks.length > 0 && (
                 <div className="mb-4">
                     <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden px-2 py-4 md:p-6">
                         <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-4 flex items-center">

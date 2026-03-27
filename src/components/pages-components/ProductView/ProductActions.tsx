@@ -21,6 +21,8 @@ const ProductActions: React.FC<ProductActionsProps> = ({ product, onBuyNow, onAt
 
     const { addToCart } = useCart();
     const { addAnimation } = useCartAnimation();
+    const availableStock = Number(product?.quantity || 0);
+    const isOutOfStock = availableStock <= 0;
 
     // Set default attributes when component mounts or product changes
     useEffect(() => {
@@ -86,6 +88,7 @@ const ProductActions: React.FC<ProductActionsProps> = ({ product, onBuyNow, onAt
     };
 
     const handleAddToCart = () => {
+        if (isOutOfStock) return;
         setIsAddingToCart(true);
 
         // Get button position for animation
@@ -132,7 +135,7 @@ const ProductActions: React.FC<ProductActionsProps> = ({ product, onBuyNow, onAt
 
     // Add quantity selector function
     const handleQuantityChange = (newQuantity: number) => {
-        if (newQuantity >= 1) {
+        if (newQuantity >= 1 && newQuantity <= availableStock) {
             setQuantity(newQuantity);
         }
     };
@@ -178,7 +181,12 @@ const ProductActions: React.FC<ProductActionsProps> = ({ product, onBuyNow, onAt
 
                     <button
                         onClick={() => handleQuantityChange(quantity + 1)}
-                        className="w-10 h-10 flex items-center justify-center border border-gray-300 rounded-r bg-gray-50 text-gray-700 hover:bg-gray-100">
+                        disabled={isOutOfStock || quantity >= availableStock}
+                        className={`w-10 h-10 flex items-center justify-center border border-gray-300 rounded-r ${
+                            isOutOfStock || quantity >= availableStock
+                                ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                                : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
+                        }`}>
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             className="h-4 w-4"
@@ -196,10 +204,21 @@ const ProductActions: React.FC<ProductActionsProps> = ({ product, onBuyNow, onAt
                 <button
                     ref={buttonRef}
                     onClick={handleAddToCart}
-                    disabled={isAddingToCart}
-                    className={`bg-blue-600 text-white font-medium py-3.5 px-6 rounded-lg transition duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 shadow-md flex items-center justify-center
-                    ${isAddingToCart ? 'bg-blue-700 scale-95' : 'hover:bg-blue-700 active:bg-blue-800'}`}>
-                    {isAddingToCart ? (
+                    disabled={isAddingToCart || isOutOfStock}
+                    className={`font-medium py-3.5 px-6 rounded-lg transition duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 shadow-md flex items-center justify-center ${
+                        isOutOfStock
+                            ? 'bg-gray-300 text-gray-600 cursor-not-allowed'
+                            : 'bg-blue-600 text-white focus:ring-blue-500'
+                    } ${
+                        !isOutOfStock
+                            ? isAddingToCart
+                                ? 'bg-blue-700 scale-95'
+                                : 'hover:bg-blue-700 active:bg-blue-800'
+                            : ''
+                    }`}>
+                    {isOutOfStock ? (
+                        <>Stock Out</>
+                    ) : isAddingToCart ? (
                         <>
                             <svg
                                 className="animate-spin -ml-1 mr-2 h-5 w-5 text-white"
@@ -242,7 +261,12 @@ const ProductActions: React.FC<ProductActionsProps> = ({ product, onBuyNow, onAt
 
                 <button
                     onClick={() => onBuyNow(quantity)} // Pass quantity to onBuyNow
-                    className="border-2 border-blue-600 text-blue-600 font-medium py-3.5 px-6 rounded-lg hover:bg-blue-50 transition duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 flex items-center justify-center">
+                    disabled={isOutOfStock}
+                    className={`border-2 font-medium py-3.5 px-6 rounded-lg transition duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 flex items-center justify-center ${
+                        isOutOfStock
+                            ? 'border-gray-300 text-gray-400 bg-gray-100 cursor-not-allowed'
+                            : 'border-blue-600 text-blue-600 hover:bg-blue-50 focus:ring-blue-500'
+                    }`}>
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         className="h-5 w-5 mr-2"

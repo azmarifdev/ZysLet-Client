@@ -18,6 +18,7 @@ const ProductCard: FC<Product> = ({
     slug,
     attributes,
     attribute,
+    quantity,
 }) => {
     const [imageLoaded, setImageLoaded] = useState<boolean>(false);
     const [isHovered, setIsHovered] = useState<boolean>(false);
@@ -31,6 +32,7 @@ const ProductCard: FC<Product> = ({
     const priceDetails = calculatePrice(price || 0, discount || 0);
 
     const { originalPrice, salePrice, discountPercentage, hasDiscount, savingsAmount } = priceDetails;
+    const isOutOfStock = Number(quantity || 0) <= 0;
 
     // Always use ID for navigation, ignore slug completely
     const productUrl = `/product/${slug}`;
@@ -38,6 +40,7 @@ const ProductCard: FC<Product> = ({
     const handleAddToCart = (e: React.MouseEvent) => {
         e.preventDefault();
         e.stopPropagation();
+        if (isOutOfStock) return;
 
         setIsAddingToCart(true);
 
@@ -133,6 +136,12 @@ const ProductCard: FC<Product> = ({
                         </div>
                     )}
 
+                    {isOutOfStock && (
+                        <div className="absolute bottom-2 left-2 bg-red-600/90 text-white text-xs font-bold px-2.5 py-1 rounded-full z-10">
+                            Stock Out
+                        </div>
+                    )}
+
                     {/* Skeleton loader */}
                     <div className={`absolute inset-0 bg-gray-200 rounded-t-lg ${imageLoaded ? 'hidden' : 'block'}`}></div>
 
@@ -184,15 +193,19 @@ const ProductCard: FC<Product> = ({
                 <button
                     ref={buttonRef}
                     onClick={handleAddToCart}
-                    disabled={isAddingToCart}
+                    disabled={isAddingToCart || isOutOfStock}
                     className={`w-full py-2.5 rounded-lg transition-all duration-300 flex items-center justify-center gap-2 shadow-sm
                     ${
-                        isAddingToCart
+                        isOutOfStock
+                            ? 'bg-gray-300 text-gray-600 cursor-not-allowed'
+                            : isAddingToCart
                             ? 'bg-green-700 text-white scale-95'
                             : 'bg-green-600 text-white hover:bg-green-700 active:bg-green-800'
                     }`}
                     aria-label={` ${title}`}>
-                    {isAddingToCart ? (
+                    {isOutOfStock ? (
+                        <>Stock Out</>
+                    ) : isAddingToCart ? (
                         <>
                             <svg
                                 className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
