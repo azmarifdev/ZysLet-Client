@@ -202,7 +202,7 @@ const ProductView: React.FC<ProductViewProps> = ({ product }) => {
                         discountPercentage={discountPercentage}
                     />
 
-                    <div className="p-5 md:p-6 border-t border-gray-100">
+                    <div className="p-4 md:p-4 border-t border-gray-100">
                         {/* Stock and delivery info */}
                         <ProductInfo quantity={product.quantity} isFreeShipping={product.is_free_shipping} />
 

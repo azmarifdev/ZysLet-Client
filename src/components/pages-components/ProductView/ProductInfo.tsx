@@ -9,7 +9,7 @@ const ProductInfo: React.FC<ProductInfoProps> = ({ quantity = 0, isFreeShipping 
     const isInStock = quantity > 0;
 
     return (
-        <div className="flex flex-col space-y-1 mb-5 text-sm">
+        <div className="flex flex-col space-y-1 mb-3 text-sm">
             {isInStock ? (
                 <div className="flex items-center text-green-600">
                     <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">

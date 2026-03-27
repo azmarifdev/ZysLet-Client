@@ -16,8 +16,8 @@ const ProductPricing: React.FC<ProductPricingProps> = ({ salePrice, originalPric
     const roundedOriginalPrice = Math.round(originalPrice);
 
     return (
-        <div className="p-2 md:p-2 bg-gradient-to-br from-blue-50 to-white">
-            <div className="flex flex-wrap items-center mb-4">
+        <div className="p-2 bg-gradient-to-br from-blue-50 to-white">
+            <div className="flex flex-wrap items-center mb-2.5">
                 <span className="text-2xl md:text-3xl font-bold text-gray-900">৳{roundedSalePrice}</span>
                 {hasDiscount && <span className="ml-3 text-gray-500 line-through text-lg">৳{roundedOriginalPrice}</span>}
 
@@ -31,7 +31,7 @@ const ProductPricing: React.FC<ProductPricingProps> = ({ salePrice, originalPric
             </div>
 
             {hasDiscount && (
-                <div className="mb-4 flex items-center text-green-600 bg-green-50 px-3 py-1.5 rounded-lg">
+                <div className="mb-2 flex items-center text-green-600 bg-green-50 px-3 py-1.5 rounded-lg">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         className="h-5 w-5 mr-1.5"

@@ -10,11 +10,11 @@ interface ProductHeaderProps {
 
 const ProductHeader: React.FC<ProductHeaderProps> = ({ productName, rating, reviewCount, isMobile, productCode }) => {
     return (
-        <div className={isMobile ? 'md:hidden mb-6' : 'hidden md:block'}>
-            <h1 className={`${isMobile ? 'text-2xl' : 'text-3xl'} font-bold text-gray-800 ${!isMobile && 'mb-4'}`}>
+        <div className={isMobile ? 'md:hidden mb-3' : 'hidden md:block'}>
+            <h1 className={`${isMobile ? 'text-2xl' : 'text-3xl'} font-bold text-gray-800 ${!isMobile && 'mb-2'}`}>
                 {productName}
             </h1>
-            <div className={`flex items-center ${isMobile ? 'mt-2 mb-3' : 'mb-5'}`}>
+            <div className={`flex items-center ${isMobile ? 'mt-1 mb-2' : 'mb-3'}`}>
                 <div className="flex items-center text-yellow-400">
                     {[...Array(5)].map((_, i) => (
                         <svg
@@ -36,7 +36,7 @@ const ProductHeader: React.FC<ProductHeaderProps> = ({ productName, rating, revi
                 </div>
             </div>
             {isMobile && productCode && (
-                <div className={isMobile ? 'mb-3' : 'mb-5'}>
+                <div className={isMobile ? 'mb-2' : 'mb-4'}>
                     <span className="inline-flex items-center rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">
                         Product Code: {productCode}
                     </span>

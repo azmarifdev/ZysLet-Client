@@ -144,7 +144,7 @@ const ProductActions: React.FC<ProductActionsProps> = ({ product, onBuyNow, onAt
         <>
             {/* Product Attributes Section */}
             {productAttributes.length > 0 && (
-                <div className="mb-6">
+                <div className="mb-3">
                     <MultipleAttributesSelector
                         attributes={productAttributes}
                         selectedAttributes={selectedAttributes}
@@ -154,8 +154,8 @@ const ProductActions: React.FC<ProductActionsProps> = ({ product, onBuyNow, onAt
             )}
 
             {/* Quantity Selector */}
-            <div className="mb-5">
-                <h3 className="font-medium text-gray-800 mb-2">Quantity</h3>
+            <div className="mb-3">
+                <h3 className="font-medium text-gray-800 mb-1.5">Quantity</h3>
                 <div className="flex items-center">
                     <button
                         onClick={() => handleQuantityChange(quantity - 1)}
@@ -200,12 +200,12 @@ const ProductActions: React.FC<ProductActionsProps> = ({ product, onBuyNow, onAt
             </div>
 
             {/* Action Buttons */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
                 <button
                     ref={buttonRef}
                     onClick={handleAddToCart}
                     disabled={isAddingToCart || isOutOfStock}
-                    className={`font-medium py-3.5 px-6 rounded-lg transition duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 shadow-md flex items-center justify-center ${
+                    className={`font-medium py-3 px-5 rounded-lg transition duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 shadow-md flex items-center justify-center ${
                         isOutOfStock
                             ? 'bg-gray-300 text-gray-600 cursor-not-allowed'
                             : 'bg-blue-600 text-white focus:ring-blue-500'
@@ -262,7 +262,7 @@ const ProductActions: React.FC<ProductActionsProps> = ({ product, onBuyNow, onAt
                 <button
                     onClick={() => onBuyNow(quantity)} // Pass quantity to onBuyNow
                     disabled={isOutOfStock}
-                    className={`border-2 font-medium py-3.5 px-6 rounded-lg transition duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 flex items-center justify-center ${
+                    className={`border-2 font-medium py-3 px-5 rounded-lg transition duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 flex items-center justify-center ${
                         isOutOfStock
                             ? 'border-gray-300 text-gray-400 bg-gray-100 cursor-not-allowed'
                             : 'border-blue-600 text-blue-600 hover:bg-blue-50 focus:ring-blue-500'
