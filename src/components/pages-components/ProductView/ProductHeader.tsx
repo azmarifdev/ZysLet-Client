@@ -28,9 +28,14 @@ const ProductHeader: React.FC<ProductHeaderProps> = ({ productName, rating, revi
                     <span className={`${isMobile ? 'ml-1 text-xs' : 'ml-2 text-sm'} text-gray-600`}>
                         {rating.toFixed(1)} ({reviewCount} reviews)
                     </span>
+                    {!isMobile && productCode && (
+                        <span className="ml-3 inline-flex items-center rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">
+                            Product Code: {productCode}
+                        </span>
+                    )}
                 </div>
             </div>
-            {productCode && (
+            {isMobile && productCode && (
                 <div className={isMobile ? 'mb-3' : 'mb-5'}>
                     <span className="inline-flex items-center rounded-md border border-blue-200 bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">
                         Product Code: {productCode}
